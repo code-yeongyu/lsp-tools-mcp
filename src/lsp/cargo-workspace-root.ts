@@ -168,8 +168,7 @@ function deleteInFlight(manifestDir: string, inFlight: SharedAbortableOperation<
 function createInFlightCargoWorkspaceRoot(
 	request: CargoWorkspaceLoadRequest,
 ): SharedAbortableOperation<string | undefined> {
-	let inFlight: SharedAbortableOperation<string | undefined>;
-	inFlight = createSharedAbortableOperation(
+	const inFlight = createSharedAbortableOperation(
 		(signal) => loadCargoWorkspaceRoot({ ...request, signal }),
 		() => {
 			deleteInFlight(request.manifestDir, inFlight);

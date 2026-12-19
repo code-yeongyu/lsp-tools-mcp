@@ -18,10 +18,8 @@ If you fix or extend the LSP runtime here, downstream adapters should reuse this
 ## Quick Start
 
 ```bash
-npm install
-npm run check
-npm test
-npm run build
+bun install --frozen-lockfile
+bun run build
 printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node dist/cli.js mcp
 ```
 
@@ -90,12 +88,18 @@ Example config file:
 
 ## Local Development
 
+Use Bun 1.5.0 and Node 22.12+ for development. The CLI still runs on Node 20+ and ships through npm.
+
 ```bash
-npm install
-npm run check
-npm test
+bun install --frozen-lockfile
+bun run check
+bun run test
 npm pack --dry-run
 ```
+
+`bun run check` runs TypeScript, Bun’s built-in type-aware linter and formatter, rule regression probes and the build. Use `bun run lint:fix` to apply fixes. The JSON configurations are read directly by Bun; no separate lint or format packages are needed.
+
+Vitest 5 requires Node 22.12 or newer. For the full suite on Node 20.19+, install the isolated Vitest 4 profile with `bun install --cwd test --frozen-lockfile`, then run `bun run test:node20` from the repository root. Use a fresh checkout when switching profiles so the nested test dependencies do not shadow Vitest 5.
 
 ## License
 

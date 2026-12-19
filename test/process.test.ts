@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createSpawnCommand, spawnProcess, terminateProcessTree } from "../src/lsp/process.js";
@@ -151,7 +152,7 @@ describe("terminateProcessTree", () => {
 		const proc = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], {
 			stdio: "ignore",
 		});
-		const spawnSync = vi.fn(() => ({ status: 0 }));
+		const spawnSync = vi.fn<() => { status: number }>(() => ({ status: 0 }));
 
 		try {
 			const pid = proc.pid;

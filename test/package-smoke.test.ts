@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 type PackageJson = {
@@ -25,7 +26,7 @@ describe("package metadata", () => {
 
 		// then
 		expect(packageJson.type).toBe("module");
-		expect(packageJson.packageManager).toBe("npm@11.12.1");
+		expect(packageJson.packageManager).toBe("bun@1.5.0");
 		expect(packageJson.name).toBe("@code-yeongyu/lsp-tools-mcp");
 		expect(packageJson.license).toBe("MIT");
 		expect(packageJson.dependencies ?? {}).toEqual({});
@@ -41,7 +42,7 @@ function isPackageJson(value: unknown): value is PackageJson {
 	return (
 		isRecord(value) &&
 		value["type"] === "module" &&
-		value["packageManager"] === "npm@11.12.1" &&
+		value["packageManager"] === "bun@1.5.0" &&
 		value["name"] === "@code-yeongyu/lsp-tools-mcp" &&
 		value["license"] === "MIT" &&
 		isStringRecord(value["bin"]) &&

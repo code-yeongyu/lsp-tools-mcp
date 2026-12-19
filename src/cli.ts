@@ -3,8 +3,8 @@ import { argv, stderr } from "node:process";
 
 import { disposeDefaultLspManager } from "./lsp/manager.js";
 import { installProcessSignalCleanup } from "./lsp/process-signal-cleanup.js";
-import { runMcpStdioServer } from "./mcp.js";
 import { writeMcpLifecycleLog } from "./mcp-lifecycle-log.js";
+import { runMcpStdioServer } from "./mcp.js";
 
 async function main(): Promise<void> {
 	const [command = "mcp"] = argv.slice(2);

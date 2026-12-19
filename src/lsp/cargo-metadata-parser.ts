@@ -1,5 +1,6 @@
 import { readFileSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, sep } from "node:path";
+
 import { parse } from "smol-toml";
 
 interface ParsedCargoMetadata {

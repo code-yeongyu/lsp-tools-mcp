@@ -2,6 +2,7 @@ import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 type SpawnOptions = {
@@ -64,12 +65,14 @@ type SpawnCall = {
 
 const childProcessMock = vi.hoisted(() => {
 	const calls: SpawnCall[] = [];
-	const spawn = vi.fn((command: string, args: string[], options: SpawnOptions) => {
-		const child = new FakeChildProcess();
-		options.signal?.addEventListener("abort", () => child.emitAbortError(), { once: true });
-		calls.push({ command, args: [...args], options, child });
-		return child;
-	});
+	const spawn = vi.fn<(command: string, args: string[], options: SpawnOptions) => FakeChildProcess>(
+		(command, args, options) => {
+			const child = new FakeChildProcess();
+			options.signal?.addEventListener("abort", () => child.emitAbortError(), { once: true });
+			calls.push({ command, args: [...args], options, child });
+			return child;
+		},
+	);
 	return { calls, spawn };
 });
 
@@ -189,12 +192,7 @@ describe("resolveCargoWorkspaceRoot", () => {
 		write("crates/a/Cargo.toml", '[package]\nname = "a"\nversion = "0.1.0"\n');
 		const file = write("crates/a/src/lib.rs", "");
 		const controller = new AbortController();
-		const metadataLoader = vi.fn<CargoMetadataLoader>().mockImplementation(
-			() =>
-				new Promise<string>(() => {
-					return;
-				}),
-		);
+		const metadataLoader = vi.fn<CargoMetadataLoader>().mockImplementation(() => new Promise<string>(() => {}));
 
 		// When
 		void resolveCargoWorkspaceRoot(file, { cargoMetadataLoader: metadataLoader });
@@ -320,7 +318,7 @@ describe("resolveCargoWorkspaceRoot", () => {
 		write("crates/a/Cargo.toml", '[package]\nname = "a"\nversion = "0.1.0"\n');
 		const file = write("crates/a/src/lib.rs", "");
 		const controller = new AbortController();
-		const acquireClient = vi.fn(async () => "unused");
+		const acquireClient = vi.fn<() => Promise<string>>(async () => "unused");
 
 		// When
 		const resolution = withLspClient(file, acquireClient, "definition", {

@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
 
-import { isDirectoryPath, type WithLspClientOptions, withLspClient } from "./lsp/client-wrapper.js";
+import { isDirectoryPath, withLspClient, type WithLspClientOptions } from "./lsp/client-wrapper.js";
 import { DEFAULT_MAX_DIAGNOSTICS, DEFAULT_MAX_REFERENCES, DEFAULT_MAX_SYMBOLS } from "./lsp/constants.js";
 import { aggregateDiagnosticsForDirectory } from "./lsp/directory-diagnostics.js";
 import {

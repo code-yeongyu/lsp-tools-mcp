@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"description": "Standalone Language Server Protocol tools exposed as a stdio MCP server.",
 	"type": "module",
-	"packageManager": "npm@11.12.1",
+	"packageManager": "bun@1.5.0",
 	"license": "MIT",
 	"homepage": "https://github.com/code-yeongyu/lsp-tools-mcp",
 	"repository": {
@@ -33,25 +33,27 @@
 	],
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json",
-		"pretest": "npm run build",
+		"pretest": "bun run build",
 		"test": "vitest --run",
+		"test:node20": "bun run build && node test/node_modules/vitest/vitest.mjs --run",
 		"test:watch": "vitest",
 		"typecheck": "tsc --noEmit",
-		"lint": "biome check .",
-		"lint:fix": "biome check --write .",
-		"check": "tsc --noEmit && biome check . && npm run build"
+		"lint": "bun lint --no-script --type-aware --deny-warnings src test vitest.config.ts && bun fmt --no-script src test vitest.config.ts --check",
+		"lint:fix": "bun lint --no-script --type-aware --deny-warnings src test vitest.config.ts --fix && bun fmt --no-script src test vitest.config.ts",
+		"check": "bun run typecheck && bun run lint && bun run lint:parity && bun run build",
+		"lint:parity": "bun run test/lint-parity.ts"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.5.5",
-		"@types/node": "^26.1.1",
-		"typescript": "^7.0.2",
-		"vitest": "^4.1.10"
+		"@types/node": "26.6.12",
+		"typescript": "7.1.2",
+		"vite": "8.4.4",
+		"vitest": "5.1.2"
 	},
 	"engines": {
 		"node": ">=20.0.0"
 	},
 	"optionalDependencies": {
-		"smol-toml": "^1.7.0"
+		"smol-toml": "^1.9.1"
 	},
 	"bundleDependencies": [
 		"smol-toml"

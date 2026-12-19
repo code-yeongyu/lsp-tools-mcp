@@ -12,7 +12,7 @@ import {
 import { getLspManager, type LspManager } from "./manager.js";
 import { findServerForExtension } from "./server-resolution.js";
 import type { ServerLookupResult } from "./types.js";
-import { type FindWorkspaceRootOptions, findWorkspaceRoot } from "./workspace-root.js";
+import { findWorkspaceRoot, type FindWorkspaceRootOptions } from "./workspace-root.js";
 
 export type { CargoMetadataLoader, FindWorkspaceRootOptions } from "./workspace-root.js";
 export { findWorkspaceRoot };
