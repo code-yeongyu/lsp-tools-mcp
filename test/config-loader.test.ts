@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
+
 import { afterEach, describe, expect, it } from "vitest";
 
 import { getConfigPaths, getMergedServers } from "../src/lsp/config-loader.js";

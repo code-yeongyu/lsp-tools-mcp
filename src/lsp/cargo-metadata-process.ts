@@ -1,7 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
 
-import { terminateProcessTree } from "./process.js";
 import { installProcessSignalCleanup } from "./process-signal-cleanup.js";
+import { terminateProcessTree } from "./process.js";
 
 const CARGO_METADATA_MAX_BUFFER = 64 * 1024 * 1024;
 const CARGO_METADATA_TIMEOUT_MS = 10_000;
@@ -115,7 +115,7 @@ export async function defaultCargoMetadataLoader(manifestPath: string, signal?: 
 			controller.signal.addEventListener("abort", beginCargoCleanup, { once: true });
 			registerCargoMetadataCleanup(controller, () => terminationComplete);
 			const commandArgs = ["metadata", "--no-deps", "--format-version", "1", "--manifest-path", manifestPath];
-			const rejectWithCurrentReason = (error: Error | unknown) => {
+			const rejectWithCurrentReason = (error: unknown) => {
 				rejectLoader(controller.signal.aborted ? controller.signal.reason : error);
 			};
 			const settle = (callback: () => void) => {

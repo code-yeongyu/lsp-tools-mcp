@@ -19,9 +19,8 @@ export function writeMcpLifecycleLog(event: string, fields: Record<string, LogFi
 			path,
 			`${JSON.stringify({ ts: new Date().toISOString(), event, pid: process.pid, ppid: process.ppid, ...fields })}\n`,
 		);
-	} catch (error) {
-		if (error instanceof Error) return;
-		return;
+	} catch {
+		// Logging is best-effort; a filesystem error must not stop the MCP server.
 	}
 }
 
@@ -29,8 +28,7 @@ function rotateLogIfNeeded(path: string): void {
 	try {
 		if (statSync(path).size < MAX_LOG_BYTES) return;
 		renameSync(path, `${path}.1`);
-	} catch (error) {
-		if (error instanceof Error) return;
-		return;
+	} catch {
+		// Logging is best-effort; a filesystem error must not stop the MCP server.
 	}
 }

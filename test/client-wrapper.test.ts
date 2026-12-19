@@ -1,7 +1,9 @@
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { type CargoMetadataLoader, findWorkspaceRoot } from "../src/lsp/client-wrapper.js";
 import type { ResolvedServer } from "../src/lsp/types.js";
 
